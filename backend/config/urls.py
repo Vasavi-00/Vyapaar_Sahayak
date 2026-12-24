@@ -23,4 +23,10 @@ urlpatterns = [
     path("api/health/", health_check),
     path("api/accounts/", include("accounts.urls")),
     path("api/assistant/", include("assistant.urls")),
+    path("api/services/", include("government_services.urls")),
+    path("api/eligibility/", include("eligibility.urls")),
+    path("api/documents/", include("documents.urls")),
+    path("api/applications/", include("applications.urls")),
+    path("api/notifications/", include("notifications.urls")),
+    path("api/admin-panel/", include("analytics.urls")),
 ]

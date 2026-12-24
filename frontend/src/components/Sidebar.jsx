@@ -1,10 +1,16 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard,
+  Mic,
+  History,
   Building2,
   Landmark,
+  ClipboardCheck,
+  FileCheck2,
   FileText,
-  FolderOpen,
+  Bell,
+  Settings,
+  Shield,
   LogOut,
 } from "lucide-react";
 
@@ -14,8 +20,7 @@ function Sidebar() {
   const handleLogout = () => {
     localStorage.removeItem("access_token");
     localStorage.removeItem("refresh_token");
-
-    navigate("/login");
+    navigate("/login", { replace: true });
   };
 
   const menuItems = [
@@ -23,6 +28,16 @@ function Sidebar() {
       name: "Dashboard",
       path: "/dashboard",
       icon: LayoutDashboard,
+    },
+    {
+      name: "AI Assistant",
+      path: "/assistant",
+      icon: Mic,
+    },
+    {
+      name: "History",
+      path: "/conversations",
+      icon: History,
     },
     {
       name: "My Business",
@@ -35,9 +50,34 @@ function Sidebar() {
       icon: Landmark,
     },
     {
+      name: "Eligibility",
+      path: "/eligibility",
+      icon: ClipboardCheck,
+    },
+    {
+      name: "Documents",
+      path: "/documents",
+      icon: FileCheck2,
+    },
+    {
       name: "My Applications",
       path: "/applications",
       icon: FileText,
+    },
+    {
+      name: "Notifications",
+      path: "/notifications",
+      icon: Bell,
+    },
+    {
+      name: "Settings",
+      path: "/settings",
+      icon: Settings,
+    },
+    {
+      name: "Admin Panel",
+      path: "/admin-dashboard",
+      icon: Shield,
     },
   ];
 
@@ -67,9 +107,15 @@ function Sidebar() {
         })}
       </nav>
 
-      <button className="logout-button" onClick={handleLogout}>
+      <button
+        type="button"
+        className="logout-button"
+        onClick={handleLogout}
+        title="Logout"
+        aria-label="Logout"
+      >
         <LogOut size={19} />
-        Logout
+        <span>Logout</span>
       </button>
     </aside>
   );

@@ -4,10 +4,10 @@ import { useNavigate } from "react-router-dom";
 import api from "../services/api";
 import "../App.css";
 
-function AuthPage() {
+function AuthPage({ initialMode = "login" }) {
   const navigate = useNavigate();
 
-  const [mode, setMode] = useState("login");
+  const [mode, setMode] = useState(initialMode);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
